@@ -23,11 +23,20 @@ Bot:  🏓 Pong from hook!
 
 ## Quick start
 
+MindRoom installs the plugin into `plugins/` next to the selected config file.
+Without `--path`, MindRoom uses `MINDROOM_CONFIG_PATH` if set; otherwise it looks for `config.yaml` in the current directory before falling back to `~/.mindroom/config.yaml`.
+
 ```bash
 mindroom plugins install ping-hook-plugin
 ```
 
-Add to `config.yaml`:
+To select a project config explicitly, run this from the directory containing the project's `config.yaml`:
+
+```bash
+mindroom plugins install ping-hook-plugin --path ./config.yaml
+```
+
+Add this to the same config file (the plugin path is relative to that file's directory):
 
 ```yaml
 plugins:
@@ -36,7 +45,8 @@ plugins:
 
 No plugin settings or agent tools are required.
 
-Update later with `mindroom plugins update ping-hook-plugin` (updating replaces the installed plugin directory, so keep custom edits in a manual checkout).
+Update later with `mindroom plugins update ping-hook-plugin`, or use `mindroom plugins update ping-hook-plugin --path ./config.yaml` for the project config.
+Updating replaces the installed plugin directory, so keep custom edits in a manual checkout.
 Needs MindRoom v2026.11.491 or later (plugin API 1.33).
 
 <details>
